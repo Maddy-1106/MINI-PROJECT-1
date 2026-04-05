@@ -1,0 +1,45 @@
+Traceback (most recent call last):
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\sql\sqltypes.py", line 1647, in _object_value_for_elem
+    return self._object_lookup[elem]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^
+KeyError: 'warning'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\backend\crud.py", line 78, in get_recent_alerts
+    return db.query(Alert).order_by(desc(Alert.timestamp)).limit(limit).all()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\orm\query.py", line 2693, in all
+    return self._iter().all()  # type: ignore
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\engine\result.py", line 1786, in all
+    return self._allrows()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\engine\result.py", line 554, in _allrows
+    rows = self._fetchall_impl()
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\engine\result.py", line 1693, in _fetchall_impl
+    return self._real_result._fetchall_impl()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\engine\result.py", line 2293, in _fetchall_impl
+    return list(self.iterator)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\orm\loading.py", line 215, in chunks
+    fetch = cursor._raw_all_rows()
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\engine\result.py", line 547, in _raw_all_rows
+    return [make_row(row) for row in rows]
+            ^^^^^^^^^^^^^
+  File "lib\\sqlalchemy\\cyextension\\resultproxy.pyx", line 16, in sqlalchemy.cyextension.resultproxy.BaseRow.__init__
+  File "lib\\sqlalchemy\\cyextension\\resultproxy.pyx", line 73, in sqlalchemy.cyextension.resultproxy._apply_processors
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\sql\sqltypes.py", line 1767, in process
+    value = self._object_value_for_elem(value)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\dialects\mysql\enumerated.py", line 87, in _object_value_for_elem
+    return super()._object_value_for_elem(elem)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\Madhav\Desktop\MINI PROJECT\venv\Lib\site-packages\sqlalchemy\sql\sqltypes.py", line 1649, in _object_value_for_elem
+    raise LookupError(
+LookupError: 'warning' is not among the defined enum values. Enum name: alertlevel. Possible values: CRITICAL, WARNING, INFO
